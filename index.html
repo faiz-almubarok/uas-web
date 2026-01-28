@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UKM Olahraga Universitas - Unleash Your Potential</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Oswald:wght@500;700&display=swap" rel="stylesheet">
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* --- CSS VARIABLES & RESET --- */
+        :root {
+            --primary-blue: #0F172A;
+            --accent-green: #22C55E;
+            --accent-green-hover: #16A34A;
+            --text-dark: #334155;
+            --text-light: #F8FAFC;
+            --bg-light: #FFFFFF;
+            --bg-off-white: #F1F5F9;
+            --transition: all 0.3s ease;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Open Sans', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Oswald', sans-serif;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        /* --- UTILITIES --- */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+        }
+
+        .section-title .divider {
+            height: 4px;
+            width: 80px;
+            background-color: var(--accent-green);
+            margin: 0 auto;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            text-transform: uppercase;
+        }
+
+        .btn-primary {
+            background-color: var(--accent-green);
+            color: white;
+            box-shadow: 0 4px 14px rgba(34, 197, 94, 0.4);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent-green-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            border: 2px solid var(--text-light);
+            color: var(--text-light);
+            background: transparent;
+        }
+
+        .btn-outline:hover {
+            background: var(--text-light);
+            color: var(--primary-blue);
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background-color: transparent;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+            padding: 15px 0;
+        }
+
+        header.scrolled {
+            background-color: var(--primary-blue);
+            padding: 10px 0;
+            box-shadow: var(--shadow);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-family: 'Oswald', sans-serif;
+            font-size: 1.8rem;
+            color: var(--text-light);
+            font-weight: 700;
+        }
+
+        .logo span {
+            color: var(--accent-green);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-links a {
+            color: var(--text-light);
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--accent-green);
+            transition: var(--transition);
+        }
+
+        .nav-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .hamburger {
+            display: none;
+            color: var(--text-light);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* --- HERO SECTION --- */
+        #home {
+            height: 100vh;
+            background: linear-gradient(rgba(15, 23, 42, 0.8), rgba(15, 23, 42, 0.7)), 
+                        url('https://picsum.photos/seed/stadium/1920/1080') no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--text-light);
+            padding-top: 60px;
+            position: relative;
+            clip-path: polygon(0 0, 100% 0, 100% 90%, 0 100%);
+        }
+
+        .hero-content h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            line-height: 1.1;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            opacity: 0.9;
+        }
+
+        /* --- ABOUT SECTION --- */
+        #about {
+            background-color: var(--bg-light);
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
+        }
+
+        .about-img img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-bottom: 5px solid var(--accent-green);
+        }
+
+        .about-text h3 {
+            font-size: 2rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .about-stats {
+            display: flex;
+            gap: 30px;
+            margin-top: 30px;
+        }
+
+        .stat-item h4 {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+        }
+
+        .stat-item p {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        /* --- SPORTS BRANCHES --- */
+        #cabang {
+            background-color: var(--bg-off-white);
+        }
+
+        .sports-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .sport-card {
+            background: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .sport-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+
+        .sport-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--accent-green);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+            transform-origin: left;
+        }
+
+        .sport-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .sport-icon {
+            font-size: 3rem;
+            color: var(--primary-blue);
+            margin-bottom: 20px;
+        }
+
+        .sport-card h3 {
+            margin-bottom: 10px;
+            color: var(--primary-blue);
+        }
+
+        /* --- EVENTS --- */
+        #event {
+            background-color: var(--bg-light);
+        }
+
+        .events-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .event-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .event-card:hover {
+            transform: scale(1.02);
+        }
+
+        .event-img {
+            height: 200px;
+            background-color: #ddd;
+            position: relative;
+        }
+        
+        .event-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .event-date {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: var(--accent-green);
+            color: white;
+            padding: 5px 10px;
+            border-radius: 4px;
+            font-family: 'Oswald', sans-serif;
+            font-weight: bold;
+            text-align: center;
+        }
+
+        .event-details {
+            padding: 20px;
+        }
+
+        .event-details h3 {
+            color: var(--primary-blue);
+            margin-bottom: 10px;
+            font-size: 1.4rem;
+        }
+
+        .event-meta {
+            color: #666;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+            display: flex;
+            gap: 15px;
+        }
+
+        /* --- GALLERY --- */
+        #galeri {
+            background-color: var(--primary-blue);
+            color: white;
+        }
+
+        #galeri .section-title h2 {
+            color: white;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.1);
+        }
+
+        .gallery-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(34, 197, 94, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+
+        .gallery-item:hover .gallery-overlay {
+            opacity: 1;
+        }
+
+        .gallery-overlay i {
+            color: white;
+            font-size: 2rem;
+        }
+
+        /* --- REGISTRATION FORM --- */
+        #daftar {
+            background-color: var(--bg-off-white);
+        }
+
+        .form-container {
+            max-width: 700px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 8px;
+            box-shadow: var(--shadow);
+            border-top: 5px solid var(--accent-green);
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: var(--primary-blue);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 4px;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--accent-green);
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, 0.1);
+        }
+
+        select.form-control {
+            cursor: pointer;
+        }
+
+        /* --- FOOTER --- */
+        footer {
+            background-color: #020617;
+            color: #94a3b8;
+            padding: 60px 0 20px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-col h4 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+        }
+
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+            padding-left: 5px;
+            transition: var(--transition);
+        }
+
+        .social-icons a {
+            display: inline-flex;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+            margin-right: 10px;
+            transition: var(--transition);
+        }
+
+        .social-icons a:hover {
+            background: var(--accent-green);
+            transform: translateY(-3px);
+        }
+
+        .contact-info li {
+            display: flex;
+            align-items: center;
+            margin-bottom: 15px;
+            gap: 10px;
+        }
+
+        .contact-info i {
+            color: var(--accent-green);
+        }
+
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+        }
+
+        /* --- TOAST NOTIFICATION --- */
+        .toast {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-left: 5px solid var(--accent-green);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            transform: translateX(200%);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            z-index: 2000;
+        }
+        
+        .toast.show {
+            transform: translateX(0);
+        }
+        
+        .toast i {
+            font-size: 1.5rem;
+            color: var(--accent-green);
+        }
+
+        /* --- ANIMATIONS ON SCROLL --- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* --- MEDIA QUERIES --- */
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hamburger {
+                display: block;
+            }
+
+            .nav-links {
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background: var(--primary-blue);
+                flex-direction: column;
+                align-items: center;
+                padding: 20px 0;
+                gap: 20px;
+                transform: scaleY(0);
+                transform-origin: top;
+                transition: transform 0.3s ease;
+            }
+
+            .nav-links.active {
+                transform: scaleY(1);
+            }
+            
+            .about-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header id="header">
+        <div class="container">
+            <nav>
+                <div class="logo">UKM <span>OLAHraga</span></div>
+                <ul class="nav-links" id="navLinks">
+                    <li><a href="#home" onclick="closeMenu()">Home</a></li>
+                    <li><a href="#about" onclick="closeMenu()">Tentang Kami</a></li>
+                    <li><a href="#cabang" onclick="closeMenu()">Cabang Olahraga</a></li>
+                    <li><a href="#event" onclick="closeMenu()">Event</a></li>
+                    <li><a href="#galeri" onclick="closeMenu()">Galeri</a></li>
+                    <li><a href="#daftar" onclick="closeMenu()">Daftar</a></li>
+                    <li><a href="#kontak" onclick="closeMenu()">Kontak</a></li>
+                </ul>
+                <div class="hamburger" onclick="toggleMenu()">
+                    <i class="fas fa-bars"></i>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Home / Hero Section -->
+    <section id="home">
+        <div class="container hero-content">
+            <h1 class="reveal">Tingkatkan Potensi,<br>Raih Prestasi</h1>
+            <p class="reveal">Wadah bagi mahasiswa universitas untuk mengembangkan bakat olahraga, membangun karakter, dan meraih prestasi gemilang.</p>
+            <a href="#daftar" class="btn btn-primary reveal">Daftar Sekarang</a>
+            <a href="#about" class="btn btn-outline reveal" style="margin-left: 10px;">Pelajari Lebih Lanjut</a>
+        </div>
+    </section>
+
+    <!-- Tentang Kami -->
+    <section id="about" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Tentang Kami</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-text reveal">
+                    <h3>Membangun Jiwa Sportif Sejak 2010</h3>
+                    <p>UKM Olahraga Universitas didirikan dengan visi untuk mencetak atlet mahasiswa yang tidak hanya unggul dalam skill teknis, tetapi juga memiliki mentalitas juara dan sportivitas tinggi. Kami percaya bahwa olahraga adalah cara terbaik untuk melatih kedisiplinan dan kerja sama tim.</p>
+                    <br>
+                    <p><strong>Visi:</strong> Menjadi pusat pengembangan minat dan bakat olahraga mahasiswa yang unggul di tingkat nasional.</p>
+                    <p><strong>Misi:</strong> Menyelenggarakan pelatihan berkualitas, memfasilitasi kompetisi, dan membangun komunitas olahraga yang inklusif.</p>
+                    
+                    <div class="about-stats">
+                        <div class="stat-item">
+                            <h4>500+</h4>
+                            <p>Anggota Aktif</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>15</h4>
+                            <p>Cabang Olahraga</p>
+                        </div>
+                        <div class="stat-item">
+                            <h4>50+</h4>
+                            <p>Piala Dimenangkan</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="about-img reveal">
+                    <img src="https://picsum.photos/seed/sportsteam/600/400" alt="Tim UKM Olahraga">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cabang Olahraga -->
+    <section id="cabang" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Cabang Olahraga</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="sports-grid">
+                <!-- Card 1 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-futbol"></i></div>
+                    <h3>Sepak Bola</h3>
+                    <p>Latihan strategi dan kerja sama tim di lapangan hijau. Siap bersaing di liga mahasiswa.</p>
+                </div>
+                <!-- Card 2 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-basketball-ball"></i></div>
+                    <h3>Basket</h3>
+                    <p>Tingkatkan skill dribbling, shooting, dan defense Anda bersama tim basket universitas.</p>
+                </div>
+                <!-- Card 3 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-volleyball-ball"></i></div>
+                    <h3>Voli</h3>
+                    <p>Kombinasi reflek cepat, komunikasi tim, dan daya ledak otot yang tinggi.</p>
+                </div>
+                <!-- Card 4 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-table-tennis"></i></div>
+                    <h3>Futsal</h3>
+                    <p>Olahraga cepat dan dinamis yang menguji ketangkasan individu dan kerja sama tim kecil.</p>
+                </div>
+                <!-- Card 5 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-badminton"></i></div>
+                    <h3>Badminton</h3>
+                    <p>Latih ketepatan, stamina, dan strategi di atas lapangan bulutangkis.</p>
+                </div>
+                <!-- Card 6 -->
+                <div class="sport-card reveal">
+                    <div class="sport-icon"><i class="fas fa-running"></i></div>
+                    <h3>Atletik</h3>
+                    <p>Lari, lompat, dan lempar. Fondasi kebugaran untuk semua cabang olahraga.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event & Berita -->
+    <section id="event" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Event Terbaru</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="events-container">
+                <!-- Event 1 -->
+                <div class="event-card reveal">
+                    <div class="event-img">
+                        <img src="https://picsum.photos/seed/marathon/400/250" alt="Lari Marathon">
+                        <div class="event-date">
+                            <div>12</div>
+                            <div>NOV</div>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Universitas Fun Run 5K</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 06:00 WIB</span>
+                            <span><i class="fas fa-map-marker-alt"></i> GOR Kampus</span>
+                        </div>
+                        <p>Ikuti lomba lari santai bersama seluruh civitas akademika. Dapatkan medali eksklusif!</p>
+                    </div>
+                </div>
+                <!-- Event 2 -->
+                <div class="event-card reveal">
+                    <div class="event-img">
+                        <img src="https://picsum.photos/seed/trophy/400/250" alt="Turnamen Basket">
+                        <div class="event-date">
+                            <div>20</div>
+                            <div>DES</div>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Turnamen Basket Antar Fakultas</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 09:00 WIB</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Hall Basket</span>
+                        </div>
+                        <p>Saksikan pertandingan sengit antar fakultas memperebutkan piala Rektor.</p>
+                    </div>
+                </div>
+                <!-- Event 3 -->
+                <div class="event-card reveal">
+                    <div class="event-img">
+                        <img src="https://picsum.photos/seed/coaching/400/250" alt="Coaching Clinic">
+                        <div class="event-date">
+                            <div>05</div>
+                            <div>JAN</div>
+                        </div>
+                    </div>
+                    <div class="event-details">
+                        <h3>Coaching Clinic Sepak Bola</h3>
+                        <div class="event-meta">
+                            <span><i class="far fa-clock"></i> 15:00 WIB</span>
+                            <span><i class="fas fa-map-marker-alt"></i> Lapangan A</span>
+                        </div>
+                        <p>Workshop bersama mantan pemain nasional untuk meningkatkan teknik bermain.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri -->
+    <section id="galeri" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Galeri Kegiatan</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item reveal">
+                    <img src="https://picsum.photos/seed/g1/300/300" alt="Galeri 1">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://picsum.photos/seed/g2/300/300" alt="Galeri 2">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://picsum.photos/seed/g3/300/300" alt="Galeri 3">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+                <div class="gallery-item reveal">
+                    <img src="https://picsum.photos/seed/g4/300/300" alt="Galeri 4">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Pendaftaran Anggota -->
+    <section id="daftar" class="section-padding">
+        <div class="container">
+            <div class="section-title reveal">
+                <h2>Pendaftaran Anggota</h2>
+                <div class="divider"></div>
+            </div>
+            <div class="form-container reveal">
+                <form id="registrationForm">
+                    <div class="form-group">
+                        <label for="nama">Nama Lengkap</label>
+                        <input type="text" id="nama" class="form-control" placeholder="Masukkan nama lengkap" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="nim">NIM</label>
+                        <input type="text" id="nim" class="form-control" placeholder="Masukkan NIM" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Universitas</label>
+                        <input type="email" id="email" class="form-control" placeholder="nama@universitas.ac.id" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="whatsapp">Nomor WhatsApp</label>
+                        <input type="tel" id="whatsapp" class="form-control" placeholder="08xxxxxxxxxx" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="cabang">Pilih Cabang Olahraga</label>
+                        <select id="cabang" class="form-control" required>
+                            <option value="">-- Pilih Olahraga --</option>
+                            <option value="sepakbola">Sepak Bola</option>
+                            <option value="futsal">Futsal</option>
+                            <option value="basket">Basket</option>
+                            <option value="voli">Voli</option>
+                            <option value="badminton">Badminton</option>
+                            <option value="atletik">Atletik</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="alasan">Alasan Bergabung</label>
+                        <textarea id="alasan" class="form-control" rows="4" placeholder="Ceritakan motivasimu..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%;">Kirim Pendaftaran</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer & Kontak -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-col">
+                    <div class="logo">UKM <span>OLAHraga</span></div>
+                    <p style="margin-top: 15px;">Membangun generasi mahasiswa yang sehat, kuat, dan berprestasi melalui semangat sportivitas.</p>
+                </div>
+                <div class="footer-col">
+                    <h4>Navigasi Cepat</h4>
+                    <ul class="footer-links">
+                        <li><a href="#home">Beranda</a></li>
+                        <li><a href="#about">Tentang Kami</a></li>
+                        <li><a href="#event">Event</a></li>
+                        <li><a href="#daftar">Pendaftaran</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h4>Kontak Kami</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Gedung PKM Lt. 2, Universitas</li>
+                        <li><i class="fas fa-envelope"></i> ukmolahraga@univ.ac.id</li>
+                        <li><i class="fab fa-whatsapp"></i> +62 812-3456-7890</li>
+                    </ul>
+                    <div class="social-icons" style="margin-top: 20px;">
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-youtube"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 UKM Olahraga Universitas. All Rights Reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast">
+        <i class="fas fa-check-circle"></i>
+        <div>
+            <h4 style="margin:0; color:var(--primary-blue); font-family:'Oswald'">Pendaftaran Berhasil!</h4>
+            <p style="margin:0; font-size:0.9rem;">Data Anda telah kami terima.</p>
+        </div>
+    </div>
+
+    <!-- JavaScript -->
+    <script>
+        // 1. Navbar Scroll Effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // 2. Mobile Menu Toggle
+        function toggleMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.toggle('active');
+        }
+
+        function closeMenu() {
+            const navLinks = document.getElementById('navLinks');
+            navLinks.classList.remove('active');
+        }
+
+        // 3. Scroll Animation (Intersection Observer)
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        const revealElements = document.querySelectorAll('.reveal');
+        revealElements.forEach(el => observer.observe(el));
+
+        // 4. Form Submission Handling (Simulated)
+        const form = document.getElementById('registrationForm');
+        const toast = document.getElementById('toast');
+
+        form.addEventListener('submit', function(e) {
+            e.preventDefault(); // Mencegah reload halaman
+            
+            // Simulasi pengambilan data
+            const nama = document.getElementById('nama').value;
+            const cabang = document.getElementById('cabang').value;
+            
+            // Log ke console (sebagai pengganti database backend)
+            console.log(`Pendaftar Baru: ${nama}, Cabang: ${cabang}`);
+            
+            // Tampilkan Toast Notifikasi
+            showToast();
+            
+            // Reset Form
+            form.reset();
+        });
+
+        function showToast() {
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3000); // Toast hilang setelah 3 detik
+        }
+    </script>
+</body>
+</html>b
